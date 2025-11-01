@@ -1,0 +1,420 @@
+/* ---------------------------------------------------- */
+/* 0. Variables y Reseteo Básico */
+/* ---------------------------------------------------- */
+
+:root {
+    --color-primary: #003366;
+    /* Azul Marino Oscuro (Confianza) */
+    --color-secondary: #ffc300;
+    /* Dorado/Amarillo (Acento, Energía) */
+    --color-text-light: #f4f4f4;
+    --color-text-dark: #333;
+    --color-background-light: #ffffff;
+    --color-background-dark: #f0f3f6;
+    /* Gris muy claro */
+    --font-main: 'Arial', sans-serif;
+    --spacing-large: 4rem;
+    --spacing-medium: 2rem;
+    --spacing-small: 1rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    line-height: 1.6;
+    color: var(--color-text-dark);
+    background-color: var(--color-background-light);
+}
+
+a {
+    text-decoration: none;
+    color: var(--color-primary);
+    transition: color 0.3s;
+}
+
+a:hover {
+    color: var(--color-secondary);
+}
+
+/* ---------------------------------------------------- */
+/* 1. Header y Navegación */
+/* ---------------------------------------------------- */
+
+.main-header {
+    background-color: var(--color-background-light);
+    padding: var(--spacing-small) var(--spacing-medium);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: var(--color-primary);
+}
+
+.main-header nav ul {
+    list-style: none;
+    display: flex;
+}
+
+.main-header nav ul li {
+    margin-left: var(--spacing-medium);
+}
+
+.main-header nav ul li a {
+    color: var(--color-primary);
+    font-weight: 500;
+    padding: 0.5rem 0;
+}
+
+.main-header nav ul li a:hover {
+    border-bottom: 2px solid var(--color-secondary);
+}
+
+/* ---------------------------------------------------- */
+/* 2. Botones CTA */
+/* ---------------------------------------------------- */
+
+.cta-button {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    margin-top: var(--spacing-small);
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+    text-align: center;
+}
+
+.primary-btn {
+    background-color: var(--color-secondary);
+    color: var(--color-primary);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+}
+
+.primary-btn:hover {
+    background-color: #e6b200;
+    /* Tono más oscuro del acento */
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+}
+
+.secondary-btn:hover {
+    background-color: #004080;
+}
+
+/* ---------------------------------------------------- */
+/* 3. Sección Principal (Hero) */
+/* ---------------------------------------------------- */
+
+.hero-section {
+    background: linear-gradient(rgba(0, 51, 102, 0.85), rgba(0, 51, 102, 0.85)), url('');
+    /* Imagen de fondo simulada */
+    background-size: cover;
+    background-position: center;
+    color: var(--color-text-light);
+    text-align: center;
+    padding: var(--spacing-large) var(--spacing-medium);
+}
+
+.hero-section h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+    color: var(--color-secondary);
+}
+
+.hero-section h2 {
+    font-size: 1.5rem;
+    margin-bottom: var(--spacing-medium);
+    font-weight: 300;
+}
+
+.hero-section p strong {
+    display: block;
+    font-size: 1.25rem;
+    margin-bottom: var(--spacing-medium);
+    background-color: rgba(0, 0, 0, 0.2);
+    padding: 0.5rem;
+    border-radius: 3px;
+}
+
+.media-placeholder {
+    height: 300px;
+    /* Tamaño del video/carrusel */
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1);
+    margin: var(--spacing-medium) 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-style: italic;
+    border-radius: 8px;
+}
+
+/* ---------------------------------------------------- */
+/* 4. Secciones Generales */
+/* ---------------------------------------------------- */
+
+section {
+    padding: var(--spacing-large) var(--spacing-medium);
+    text-align: center;
+}
+
+section h2 {
+    font-size: 2.2rem;
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-medium);
+    position: relative;
+    padding-bottom: 10px;
+}
+
+section h2::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 3px;
+    background-color: var(--color-secondary);
+    margin: 10px auto 0;
+}
+
+/* ---------------------------------------------------- */
+/* 5. Oferta Educativa */
+/* ---------------------------------------------------- */
+
+.education-offer {
+    background-color: var(--color-background-dark);
+}
+
+.education-offer>p {
+    margin-bottom: var(--spacing-large);
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.career-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-medium);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.career-card {
+    background-color: var(--color-background-light);
+    padding: var(--spacing-medium);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid var(--color-primary);
+    transition: transform 0.3s;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.career-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.career-card h3 {
+    color: var(--color-primary);
+    margin-bottom: var(--spacing-small);
+    font-size: 1.25rem;
+}
+
+.career-card .secondary-btn {
+    margin-top: var(--spacing-small);
+    align-self: flex-start;
+}
+
+/* ---------------------------------------------------- */
+/* 6. Ventaja Competitiva */
+/* ---------------------------------------------------- */
+
+.value-proposition ul {
+    list-style: none;
+    max-width: 900px;
+    margin: var(--spacing-medium) auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    text-align: left;
+}
+
+.value-proposition ul li {
+    background-color: var(--color-background-light);
+    border: 1px solid var(--color-background-dark);
+    padding: var(--spacing-medium);
+    border-radius: 8px;
+    margin: var(--spacing-small);
+    flex-basis: calc(33% - 2rem);
+    /* 3 elementos por fila en escritorio */
+    min-width: 250px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.value-proposition ul li strong {
+    color: var(--color-secondary);
+    display: block;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* ---------------------------------------------------- */
+/* 7. Testimonios */
+/* ---------------------------------------------------- */
+
+.testimonials {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+}
+
+.testimonials h2 {
+    color: var(--color-text-light);
+}
+
+.testimonials h2::after {
+    background-color: var(--color-secondary);
+}
+
+.testimonial-card {
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: var(--spacing-medium);
+    border-radius: 8px;
+    margin: var(--spacing-medium) auto;
+    max-width: 600px;
+    font-style: italic;
+    border-left: 5px solid var(--color-secondary);
+}
+
+.testimonial-card footer {
+    margin-top: var(--spacing-small);
+    font-style: normal;
+    font-weight: bold;
+    color: var(--color-secondary);
+}
+
+/* ---------------------------------------------------- */
+/* 8. Formulario de Contacto */
+/* ---------------------------------------------------- */
+
+.contact-form-section {
+    background-color: var(--color-background-light);
+}
+
+.form-container {
+    max-width: 500px;
+    margin: 0 auto;
+    padding: var(--spacing-medium);
+    border: 1px solid var(--color-background-dark);
+    border-radius: 8px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.form-container input[type="text"],
+.form-container input[type="email"],
+.form-container input[type="tel"],
+.form-container select {
+    width: 100%;
+    padding: 0.75rem;
+    margin-bottom: var(--spacing-small);
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 1rem;
+}
+
+.form-container .cta-button {
+    width: 100%;
+}
+
+/* ---------------------------------------------------- */
+/* 9. Pie de Página (Footer) */
+/* ---------------------------------------------------- */
+
+.main-footer {
+    background-color: var(--color-primary);
+    color: var(--color-text-light);
+    padding: var(--spacing-medium) var(--spacing-medium);
+    text-align: center;
+}
+
+.footer-links a {
+    color: var(--color-text-light);
+    margin: 0 0.75rem;
+    font-size: 0.9rem;
+}
+
+.footer-links a:hover {
+    color: var(--color-secondary);
+}
+
+.social-share {
+    margin: var(--spacing-small) 0;
+}
+
+.social-share p {
+    display: inline;
+    margin-right: 1rem;
+}
+
+.social-share a {
+    /* Estilos para los íconos de redes sociales */
+    color: var(--color-secondary);
+    font-size: 1.5rem;
+    margin: 0 0.5rem;
+}
+
+/* ---------------------------------------------------- */
+/* 10. Media Queries (Responsivo) */
+/* ---------------------------------------------------- */
+
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+    }
+
+    .main-header nav ul {
+        margin-top: var(--spacing-small);
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .main-header nav ul li {
+        margin: 0 0.5rem 0.5rem 0.5rem;
+    }
+
+    .hero-section h1 {
+        font-size: 2.5rem;
+    }
+
+    .value-proposition ul li {
+        flex-basis: 100%;
+        /* Una columna en móvil */
+    }
+
+    .career-grid {
+        grid-template-columns: 1fr;
+        /* Una sola columna en móvil */
+    }
+}
